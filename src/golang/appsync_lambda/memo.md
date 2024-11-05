@@ -59,8 +59,12 @@ API_KEY=$(awslocal appsync create-api-key \
     --api-id "$APPSYNC_API_ID" \
     --description "appsync_api_key" \
     --expires $(($(date +%s) + 365*24*60*60)) | jq -r '.apiKey.id')
-```
 
+
+echo $APPSYNC_API_ID
+echo $API_KEY
+
+```
 
 
 ## Gatewayでドメイン固定
@@ -110,6 +114,9 @@ awslocal apigatewayv2 create-api-mapping \
     --api-id $GATEWAY_API_ID \
     --stage $GATEWAY_STAGE \
     --api-mapping-key ""
+
+
+echo $GATEWAY_API_ID
 
 ```
 
