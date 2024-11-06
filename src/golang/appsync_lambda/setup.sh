@@ -9,13 +9,14 @@ APPSYNC_API=MyAppSyncAPI
 APPSYNC_DATA_SOURCE=lambda_golang
 GATEWAY_NAME=AppSyncProxy
 GATEWAY_STAGE=dev
+WORK_DIR=src/golang/appsync_lambda
 
 ####################################################################################
 # Lambda
 ####################################################################################
 
 # ビルド
-GOOS=linux GOARCH=arm64 go build -o bootstrap ./src/golang/appsync_lambda/main.go
+GOOS=linux GOARCH=arm64 go build -o bootstrap ./$WORK_DIR/main.go
 
 # バイナリのzip化
 zip bootstrap.zip bootstrap
@@ -44,7 +45,7 @@ APPSYNC_API_ID=$(awslocal appsync create-graphql-api \
 # スキーマ作成・更新
 awslocal appsync start-schema-creation \
     --api-id $APPSYNC_API_ID \
-    --definition file://src/golang/appsync_lambda/schema.graphql \
+    --definition file://$WORK_DIR/schema.graphql \
     --cli-binary-format raw-in-base64-out
 
 ## データソース作成
@@ -61,8 +62,8 @@ awslocal appsync create-resolver \
     --type-name "Query" \
     --field-name "greet" \
     --data-source-name $APPSYNC_DATA_SOURCE \
-    --request-mapping-template file://src/golang/appsync_lambda/request-mapping-template.vtl \
-    --response-mapping-template file://src/golang/appsync_lambda/response-mapping-template.vtl  \
+    --request-mapping-template file://$WORK_DIR/request-mapping-template.vtl \
+    --response-mapping-template file://$WORK_DIR/response-mapping-template.vtl  \
     --cli-binary-format raw-in-base64-out
 
 # APP_KEY
