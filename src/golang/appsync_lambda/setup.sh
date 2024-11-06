@@ -38,7 +38,8 @@ awslocal lambda create-function \
 # AppSyncのAPI作成
 APPSYNC_API_ID=$(awslocal appsync create-graphql-api \
     --name "$APPSYNC_API" \
-    --authentication-type API_KEY | jq -r '.graphqlApi.apiId')
+    --authentication-type NONE | jq -r '.graphqlApi.apiId')
+    # --authentication-type API_KEY | jq -r '.graphqlApi.apiId')
 
 # スキーマ作成・更新
 awslocal appsync start-schema-creation \
