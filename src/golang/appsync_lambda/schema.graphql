@@ -1,8 +1,17 @@
+input SubInput {
+  subName: String
+}
+
+input Input {
+  name: String
+  subInput: SubInput
+}
+
 type GreetResponse {
-	message: String
-	length: Int
+  message: String
+  length: Int
 }
 
 type Query {
-	greet(name: String!): GreetResponse
+  greet(input: Input!): GreetResponse
 }

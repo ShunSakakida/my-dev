@@ -9,7 +9,7 @@ APPSYNC_API=MyAppSyncAPI
 APPSYNC_DATA_SOURCE=lambda_golang
 GATEWAY_NAME=AppSyncProxy
 GATEWAY_STAGE=dev
-WORK_DIR=src/golang/appsync_lambda
+WORK_DIR=.
 
 ####################################################################################
 # Lambda
