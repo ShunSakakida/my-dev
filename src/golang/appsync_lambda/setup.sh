@@ -117,6 +117,6 @@ awslocal apigatewayv2 create-api-mapping \
 # 結果
 ####################################################################################
 
-echo "AppSync: $APPSYNC_API_ID"
+echo "APPSYNC_API_ID: $APPSYNC_API_ID"
 echo "API_KEY: $API_KEY"
-echo "Gateway: $GATEWAY_API_ID"
+echo "GATEWAY_API_ID: $GATEWAY_API_ID"
