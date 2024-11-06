@@ -1,13 +1,14 @@
 #!/bin/zsh
 
+# 引数からドメインを取得し、デフォルト値を設定
+DOMAIN=${1:-my.graphql.local}
+
 # 変数
 LAMBDA_FUNK=MyLambdaFunction
 APPSYNC_API=MyAppSyncAPI
 APPSYNC_DATA_SOURCE=lambda_golang
 GATEWAY_NAME=AppSyncProxy
 GATEWAY_STAGE=dev
-DOMAIN=my.graphql.local
-
 
 ####################################################################################
 # Lambda
