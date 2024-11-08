@@ -16,3 +16,8 @@ module "state_s3" {
   identifier    = local.identifier
   resource_name = local.resource_name_for_state
 }
+
+# モジュールの呼び出しを辞める
+# module "test_appsync" {
+#   source        = "./modules/test_appsync"  # モジュールのパス
+# }
