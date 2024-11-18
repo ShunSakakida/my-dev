@@ -10,6 +10,7 @@ func main() {
 	f2()
 	f3()
 	f4()
+	f5()
 }
 
 func f1() {
@@ -41,4 +42,26 @@ func f4() {
 	value := reflect.ValueOf(&x).Elem()
 	value.SetInt(100)
 	fmt.Println("Updated Value:", x) // 100
+}
+
+type MyString string
+
+const myString1 MyString = "hello1"
+const myString2 MyString = "hello2"
+
+type MyStruct[T any, K any] struct {
+	id   T
+	name K
+}
+
+func f5() {
+	var m1 string
+	m1 = string(myString1)
+	fmt.Println(m1)
+
+	//mystr1 := MyStruct[string, MyString]{
+	//	id:   "1",
+	//	name: myString1,
+	//}
+
 }
