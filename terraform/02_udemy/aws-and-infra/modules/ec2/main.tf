@@ -51,14 +51,14 @@ resource "aws_instance" "main" {
 
   vpc_security_group_ids      = [aws_security_group.main.id]
 
-  # # インスタンス起動時の実行スクリプト
-  # user_data = <<-EOF
-  #             #!/bin/bash
-  #             sudo yum update -y
-  #             sudo yum -y install httpd
-  #             sudo systemctl start httpd.service
-  #             sudo systemctl enable httpd.service
-  #             EOF
+  # インスタンス起動時の実行スクリプト
+  user_data = <<-EOF
+              #!/bin/bash
+              sudo yum update -y
+              sudo yum -y install httpd
+              sudo systemctl start httpd.service
+              sudo systemctl enable httpd.service
+              EOF
   tags = {
     Name = "${var.prefix}-ec2"
   }
