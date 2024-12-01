@@ -23,7 +23,7 @@ func main() {
 	svc := dynamodb.NewFromConfig(cfg)
 
 	// DynamoDBのテーブル名
-	tableName := "kst-skida-sample"
+	tableName := "kst-sakakida-sample"
 
 	putItem(svc, tableName)
 	getItem(svc, tableName)
@@ -38,10 +38,10 @@ func putItem(svc *dynamodb.Client, tableName string) {
 	// アイテムの追加（PutItem）
 	item := map[string]types.AttributeValue{
 		"PK":     &types.AttributeValueMemberS{Value: "PK2"},
-		"SK":     &types.AttributeValueMemberS{Value: "SK3"},
-		"Name":   &types.AttributeValueMemberS{Value: "Sample Name23"},
+		"SK":     &types.AttributeValueMemberS{Value: "SK4"},
+		"Name":   &types.AttributeValueMemberS{Value: "Sample Name24"},
 		"GSIPK1": &types.AttributeValueMemberS{Value: "GSIPK1"},
-		"GSISK1": &types.AttributeValueMemberS{Value: "GSISK1"},
+		"GSISK1": &types.AttributeValueMemberS{Value: ""},
 	}
 
 	putItemInput := &dynamodb.PutItemInput{
