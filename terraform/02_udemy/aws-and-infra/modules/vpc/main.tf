@@ -5,7 +5,7 @@ resource "aws_vpc" "main" {
   }
 }
 
-resource "aws_subnet" "public_subnet_1a" {
+resource "aws_subnet" "public_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.10.0/24"
     availability_zone = local.availability_zone
@@ -14,7 +14,7 @@ resource "aws_subnet" "public_subnet_1a" {
     }
 }
 
-resource "aws_subnet" "private_subnet_1a" {
+resource "aws_subnet" "private_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.20.0/24"
     availability_zone = local.availability_zone
@@ -48,9 +48,9 @@ resource "aws_route_table" "public_route_table" {
 }
 
 # サブネットの関連付け
-# ルートテーブルをpublic_subnet_1aにアタッチ
+# ルートテーブルをpublic_subnetにアタッチ
 #   パブリックサブネットにインターネット公開の設定がされる
 resource "aws_route_table_association" "public_subnet_association" {
-    subnet_id      = aws_subnet.public_subnet_1a.id
+    subnet_id      = aws_subnet.public_subnet.id
     route_table_id = aws_route_table.public_route_table.id
 }
