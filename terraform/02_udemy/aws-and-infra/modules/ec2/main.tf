@@ -42,7 +42,7 @@ resource "aws_security_group" "main" {
   }
 }
 
-resource "aws_instance" "example" {
+resource "aws_instance" "main" {
   ami                         = "ami-023ff3d4ab11b2525" # Amazon Linux 2 AMI
   instance_type               = "t2.micro"
   subnet_id                   = var.subnet_id
@@ -70,6 +70,6 @@ resource "aws_eip" "main" {
 }
 
 resource "aws_eip_association" "main" {
-  instance_id   = aws_instance.example.id
+  instance_id   = aws_instance.main.id
   allocation_id = aws_eip.main.id
 }
