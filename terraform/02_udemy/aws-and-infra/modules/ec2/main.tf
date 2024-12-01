@@ -22,9 +22,20 @@ resource "aws_security_group" "main" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]  // すべてのIPからのSSH接続を許可
   }
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]  // すべてのIPからのHTTP接続を許可
+  }
 
   # アウトバウンド
-  # egress {}
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"  // すべてのプロトコルを許可
+    cidr_blocks = ["0.0.0.0/0"]  // すべてのIPへの通信を許可
+  }
 
   tags = {
     Name = "${var.prefix}-allow"
@@ -40,7 +51,25 @@ resource "aws_instance" "example" {
 
   vpc_security_group_ids      = [aws_security_group.main.id]
 
+  # # インスタンス起動時の実行スクリプト
+  # user_data = <<-EOF
+  #             #!/bin/bash
+  #             sudo yum update -y
+  #             sudo yum -y install httpd
+  #             sudo systemctl start httpd.service
+  #             sudo systemctl enable httpd.service
+  #             EOF
   tags = {
     Name = "${var.prefix}-ec2"
   }
+}
+
+
+resource "aws_eip" "main" {
+  vpc = true
+}
+
+resource "aws_eip_association" "main" {
+  instance_id   = aws_instance.example.id
+  allocation_id = aws_eip.main.id
 }
