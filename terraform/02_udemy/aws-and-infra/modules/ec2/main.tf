@@ -27,7 +27,7 @@ resource "aws_security_group" "main" {
   # egress {}
 
   tags = {
-    Name = "${var.prefix}-allow-ssh-http"
+    Name = "${var.prefix}-allow"
   }
 }
 
