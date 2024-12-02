@@ -13,4 +13,5 @@ module "ec2" {
 module "route53" {
   source    = "./modules/route53"
   domain_name = local.domain_name
+  server_ip   = module.ec2.elastic_ip
 }
