@@ -10,18 +10,30 @@ resource "aws_subnet" "public_subnet" {
     cidr_block = "10.0.10.0/24"
     availability_zone = local.availability_zone_1a
     tags = {
-        Name = "${aws_vpc.main.tags["Name"]}-public-${local.subnet_suffix}"
+        Name = "${aws_vpc.main.tags["Name"]}-public-${local.subnet_suffix_1a}"
     }
 }
 
+# プライベートサブネット1
 resource "aws_subnet" "private_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.20.0/24"
     availability_zone = local.availability_zone_1a
     tags = {
-        Name = "${aws_vpc.main.tags["Name"]}-private-${local.subnet_suffix}"
+        Name = "${aws_vpc.main.tags["Name"]}-private-${local.subnet_suffix_1a}"
     }
 }
+
+# プライベートサブネット2
+resource "aws_subnet" "private_subnet2" {
+    vpc_id = aws_vpc.main.id
+    cidr_block = "10.0.21.0/24"
+    availability_zone = local.availability_zone_1c
+    tags = {
+        Name = "${aws_vpc.main.tags["Name"]}-private-${local.subnet_suffix_1c}"
+    }
+}
+
 
 resource "aws_internet_gateway" "main" {
     vpc_id = aws_vpc.main.id # VPCにアタッチ
