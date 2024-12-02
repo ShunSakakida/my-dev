@@ -12,6 +12,7 @@ resource "local_file" "private_key" {
   filename = "${path.module}/keys/${var.prefix}-key.pem"
 }
 
+# SSH, HTTP, HTTPSを許可するSG
 resource "aws_security_group" "web" {
   vpc_id = var.vpc_id
 
@@ -40,6 +41,23 @@ resource "aws_security_group" "web" {
   tags = {
     Name = "${var.prefix}-web"
   }
+}
+
+# DB接続を許可するSG
+resource "aws_security_group" "db" {
+  vpc_id = var.vpc_id
+  tags = {
+    Name = "${var.prefix}-db"
+  }
+}
+# DB接続を許可する設定に対してWEBのSGを指定
+resource "aws_security_group_rule" "allow_mysql" {
+  type                     = "ingress"
+  from_port                = 3306
+  to_port                  = 3306
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.db.id
+  source_security_group_id = aws_security_group.web.id
 }
 
 resource "aws_instance" "main" {
