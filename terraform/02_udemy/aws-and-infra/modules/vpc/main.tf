@@ -8,7 +8,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.10.0/24"
-    availability_zone = var.availability_zone
+    availability_zone = local.availability_zone_1a
     tags = {
         Name = "${aws_vpc.main.tags["Name"]}-public-${local.subnet_suffix}"
     }
@@ -17,7 +17,7 @@ resource "aws_subnet" "public_subnet" {
 resource "aws_subnet" "private_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.20.0/24"
-    availability_zone = var.availability_zone
+    availability_zone = local.availability_zone_1a
     tags = {
         Name = "${aws_vpc.main.tags["Name"]}-private-${local.subnet_suffix}"
     }
