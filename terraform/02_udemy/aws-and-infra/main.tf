@@ -15,3 +15,9 @@ module "route53" {
   domain_name = local.domain_name
   server_ip   = module.ec2.elastic_ip
 }
+
+module "rds" {
+  source    = "./modules/rds"
+  prefix    = local.prefix
+  subnet_ids = [module.vpc.private_subnet_id, module.vpc.private_subnet_id2]
+}
