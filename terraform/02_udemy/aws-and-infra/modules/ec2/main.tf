@@ -38,7 +38,7 @@ resource "aws_security_group" "main" {
   }
 
   tags = {
-    Name = "${var.prefix}-allow"
+    Name = "${var.prefix}-web"
   }
 }
 
