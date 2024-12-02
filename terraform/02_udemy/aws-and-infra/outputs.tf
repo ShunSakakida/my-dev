@@ -7,3 +7,11 @@ output "name_servers" {
   description = "name servers"
   value       = module.route53.name_servers
 }
+
+output "private_subnet_id" {
+  value = module.vpc.private_subnet_id
+}
+
+output "private_subnet_id2" {
+  value = module.vpc.private_subnet_id2
+}
