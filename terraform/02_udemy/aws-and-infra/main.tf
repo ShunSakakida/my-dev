@@ -9,3 +9,8 @@ module "ec2" {
   vpc_id    = module.vpc.vpc_id
   subnet_id = module.vpc.public_subnet_id
 }
+
+module "route53" {
+  source    = "./modules/route53"
+  domain_name = local.domain_name
+}
