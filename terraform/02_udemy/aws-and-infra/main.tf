@@ -1,5 +1,6 @@
 module "vpc" {
   source = "./modules/vpc"
+  availability_zone = local.availability_zone
   prefix = local.prefix
 }
 
