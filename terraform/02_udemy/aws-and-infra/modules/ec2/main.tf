@@ -12,7 +12,7 @@ resource "local_file" "private_key" {
   filename = "${path.module}/keys/${var.prefix}-key.pem"
 }
 
-resource "aws_security_group" "main" {
+resource "aws_security_group" "web" {
   vpc_id = var.vpc_id
 
   # インバウンド
@@ -49,7 +49,7 @@ resource "aws_instance" "main" {
   associate_public_ip_address = true
   key_name                    = aws_key_pair.main.key_name
 
-  vpc_security_group_ids      = [aws_security_group.main.id]
+  vpc_security_group_ids      = [aws_security_group.web.id]
 
   # インスタンス起動時の実行スクリプト
   user_data = <<-EOF
