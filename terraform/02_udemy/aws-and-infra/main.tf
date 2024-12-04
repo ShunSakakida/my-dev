@@ -20,4 +20,5 @@ module "rds" {
   source    = "./modules/rds"
   prefix    = local.prefix
   subnet_ids = [module.vpc.private_subnet_id, module.vpc.private_subnet_id2]
+  security_group_db_id = module.ec2.security_group_db_id
 }
