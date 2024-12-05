@@ -77,6 +77,9 @@ resource "aws_instance" "main" {
               sudo systemctl start httpd.service
               sudo systemctl enable httpd.service
               EOF
+  # https://dev.classmethod.jp/articles/Install-mysql-on-al2023-and-login/
+  # mysqlコマンドインストール
+
   tags = {
     Name = "${var.prefix}-ec2"
   }

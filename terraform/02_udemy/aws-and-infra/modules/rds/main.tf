@@ -47,3 +47,9 @@ resource "aws_db_instance" "main" {
     Name = "${var.prefix}-web"
   }
 }
+
+# CREATE DATABASE kst_sakakida_infra DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+# CREATE USER 'kst_sakakida_infra'@'%' IDENTIFIED BY 'password';
+# GRANT ALL ON kst_sakakida_infra.* TO 'kst_sakakida_infra'@'%';
+# FLUSH PRIVILEGES;
+# SELECT user, host FROM mysql.user;
