@@ -1,13 +1,13 @@
-resource "aws_s3_bucket" "main" {
-  bucket = "${var.prefix}-wp"
-}
+# resource "aws_s3_bucket" "main" {
+#   bucket = "${var.prefix}-wp"
+# }
 
-// パブリックアクセスブロックの設定を解除
-resource "aws_s3_bucket_public_access_block" "main" {
-  bucket = aws_s3_bucket.main.id
+# // パブリックアクセスブロックの設定を解除
+# resource "aws_s3_bucket_public_access_block" "main" {
+#   bucket = aws_s3_bucket.main.id
 
-  block_public_acls       = false
-  block_public_policy     = false
-  ignore_public_acls      = false
-  restrict_public_buckets = false
-}
+#   block_public_acls       = false
+#   block_public_policy     = false
+#   ignore_public_acls      = false
+#   restrict_public_buckets = false
+# }
