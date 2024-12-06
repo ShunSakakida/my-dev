@@ -26,4 +26,3 @@ http://mydev-webkida.com/wp-admin/setup-config.php
 
 ### サイト設定
 - admin
-- aLL)o6!B&wqHuqszPG
