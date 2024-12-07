@@ -20,3 +20,8 @@ output "bucket_regional_domain_name" {
   description = "bucket regional domain name"
   value       = module.s3.bucket_regional_domain_name
 }
+
+output "certificate_arn" {
+  description = "certificate arn"
+  value       = module.acm.certificate_arn
+}

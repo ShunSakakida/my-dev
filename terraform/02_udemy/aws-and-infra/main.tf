@@ -28,6 +28,11 @@ module "s3" {
   prefix    = local.prefix
 }
 
+module "acm" {
+  source    = "./modules/acm"
+  domain_name = local.domain_name
+}
+
 module "cloudfront" {
   source    = "./modules/cloudfront"
   prefix    = local.prefix
