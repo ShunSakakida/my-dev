@@ -14,6 +14,8 @@ module "route53" {
   source    = "./modules/route53"
   domain_name = local.domain_name
   server_ip   = module.ec2.elastic_ip
+  # acmのドメイン検証オプションを取得
+  domain_validation_options = module.acm.domain_validation_options
 }
 
 module "rds" {
@@ -38,5 +40,4 @@ module "cloudfront" {
   prefix    = local.prefix
   bucket_regional_domain_name = module.s3.bucket_regional_domain_name
   domain_name = local.domain_name
-  domain_validation_options = module.acm.domain_validation_options
 }
