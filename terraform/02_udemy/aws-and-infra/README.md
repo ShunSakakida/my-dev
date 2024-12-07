@@ -26,3 +26,5 @@ http://mydev-webkida.com/wp-admin/setup-config.php
 
 ### サイト設定
 - admin
+
+## S3にファイル置くのはやらない
