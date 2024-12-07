@@ -5,6 +5,7 @@ resource "aws_vpc" "main" {
   }
 }
 
+# パブリックサブネット1
 resource "aws_subnet" "public_subnet" {
     vpc_id = aws_vpc.main.id
     cidr_block = "10.0.10.0/24"
@@ -13,6 +14,17 @@ resource "aws_subnet" "public_subnet" {
         Name = "${aws_vpc.main.tags["Name"]}-public-${local.subnet_suffix_1a}"
     }
 }
+
+# パブリックサブネット2：冗長化
+resource "aws_subnet" "public_subnet2" {
+    vpc_id = aws_vpc.main.id
+    cidr_block = "10.0.11.0/24"
+    availability_zone = local.availability_zone_1c
+    tags = {
+        Name = "${aws_vpc.main.tags["Name"]}-public-${local.subnet_suffix_1c}"
+    }
+}
+
 
 # プライベートサブネット1
 resource "aws_subnet" "private_subnet" {
@@ -23,6 +35,7 @@ resource "aws_subnet" "private_subnet" {
         Name = "${aws_vpc.main.tags["Name"]}-private-${local.subnet_suffix_1a}"
     }
 }
+
 
 # プライベートサブネット2
 resource "aws_subnet" "private_subnet2" {
@@ -64,5 +77,9 @@ resource "aws_route_table" "public_route_table" {
 #   パブリックサブネットにインターネット公開の設定がされる
 resource "aws_route_table_association" "public_subnet_association" {
     subnet_id      = aws_subnet.public_subnet.id
+    route_table_id = aws_route_table.public_route_table.id
+}
+resource "aws_route_table_association" "subnet2_association" {
+    subnet_id      = aws_subnet.public_subnet2.id
     route_table_id = aws_route_table.public_route_table.id
 }
