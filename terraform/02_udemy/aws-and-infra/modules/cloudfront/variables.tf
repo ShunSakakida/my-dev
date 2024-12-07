@@ -8,9 +8,9 @@ variable "bucket_regional_domain_name" {
   description = "bucket regional domain name"
 }
 
-variable "domain_name" {
+variable "cloudfront_domain_name" {
   type        = string
-  description = "domain name"
+  description = "cloudfront domain name"
 }
 
 variable "acm_certificate_arn" {

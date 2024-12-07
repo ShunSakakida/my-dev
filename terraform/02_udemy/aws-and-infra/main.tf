@@ -17,6 +17,7 @@ module "route53" {
 
   # ACMのドメイン検証のCNAMEレコードを作成
   domain_validation_options = module.acm.domain_validation_options
+  # CloudFrontのCNAMEレコードを作成
 }
 
 module "rds" {
@@ -49,6 +50,6 @@ module "cloudfront" {
   source    = "./modules/cloudfront"
   prefix    = local.prefix
   bucket_regional_domain_name = module.s3.bucket_regional_domain_name
-  domain_name = local.domain_name
+  cloudfront_domain_name = local.cloudfront_domain_name
   acm_certificate_arn = module.acm.certificate_arn
 }
