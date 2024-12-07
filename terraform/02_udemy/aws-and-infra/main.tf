@@ -23,7 +23,7 @@ module "rds" {
   security_group_db_id = module.ec2.security_group_db_id
 }
 
-# module "s3" {
-#   source    = "./modules/s3"
-#   prefix    = local.prefix
-# }
+module "s3" {
+  source    = "./modules/s3"
+  prefix    = local.prefix
+}
