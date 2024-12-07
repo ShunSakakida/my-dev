@@ -12,3 +12,8 @@ variable "domain_name" {
   type        = string
   description = "domain name"
 }
+
+variable "domain_validation_options" {
+  type        = list(any)
+  description = "domain validation options"
+}

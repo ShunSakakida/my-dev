@@ -25,3 +25,8 @@ output "certificate_arn" {
   description = "certificate arn"
   value       = module.acm.certificate_arn
 }
+
+output "domain_validation_options" {
+  description = "domain validation options"
+  value       = module.acm.domain_validation_options
+}

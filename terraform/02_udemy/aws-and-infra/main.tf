@@ -38,4 +38,5 @@ module "cloudfront" {
   prefix    = local.prefix
   bucket_regional_domain_name = module.s3.bucket_regional_domain_name
   domain_name = local.domain_name
+  domain_validation_options = module.acm.domain_validation_options
 }
