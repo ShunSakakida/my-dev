@@ -8,7 +8,7 @@ variable "bucket_regional_domain_name" {
   description = "bucket regional domain name"
 }
 
-variable "cloudfront_domain_name" {
+variable "cloudfront_alias_domain_name" {
   type        = string
   description = "cloudfront domain name"
 }

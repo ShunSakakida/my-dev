@@ -9,8 +9,10 @@ resource "aws_route53_record" "a_record" {
   type    = "A"
   ttl     = 300
   records = [var.server_ip]
+
 }
 
+# ACMのドメイン検証のCNAMEレコードを作成
 resource "aws_route53_record" "cname_records" {
 
   zone_id = aws_route53_zone.main.zone_id
@@ -36,4 +38,17 @@ resource "aws_route53_record" "cname_records" {
   # records = [each.value.record]
 
 
+}
+
+# cloudfrontのCNAMEレコードを作成
+# ルーティング
+#  alias：static.mydev-webkida.com → distribution：cloudfrontのドメイン
+# ↓
+# cloudfrontでは設定したオリジンからデータを取得
+resource "aws_route53_record" "cloudfront_cname_record" {
+  zone_id = aws_route53_zone.main.zone_id
+  name    = var.cloudfront_alias_domain_name
+  type    = "CNAME"
+  ttl     = 300
+  records = [var.cloudfront_distribution_domain_name]
 }
