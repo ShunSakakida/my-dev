@@ -55,3 +55,14 @@ module "cloudfront" {
   cloudfront_alias_domain_name = local.cloudfront_alias_domain_name
   acm_certificate_arn = module.acm.certificate_arn
 }
+
+
+# ================================================
+# AMIを作成
+# ================================================
+
+module "ami" {
+  source    = "./modules/ami"
+  prefix    = local.prefix
+  instance_id = module.ec2.instance_id
+}

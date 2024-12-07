@@ -1,14 +1,9 @@
-# ACMはus-east-1で作成する必要がある
-provider "aws" {
-  alias  = "us_east_1"
-  region = "us-east-1"
-}
-resource "aws_acm_certificate" "main" {
-  provider          = aws.us_east_1
-  domain_name       = "*.${var.domain_name}"
-  validation_method = "DNS"
+resource "aws_ami_from_instance" "main" {
+  name               = "${var.prefix}-ami"
+  source_instance_id = var.instance_id
+  description        = "An AMI created from the EC2 instance"
 
-  subject_alternative_names = [
-    var.domain_name,
-  ]
+  tags = {
+    Name = "${var.prefix}-ami"
+  }
 }
