@@ -14,7 +14,8 @@ module "route53" {
   source    = "./modules/route53"
   domain_name = local.domain_name
   server_ip   = module.ec2.elastic_ip
-  # acmのドメイン検証オプションを取得
+
+  # ACMのドメイン検証のCNAMEレコードを作成
   domain_validation_options = module.acm.domain_validation_options
 }
 
@@ -25,10 +26,19 @@ module "rds" {
   security_group_db_id = module.ec2.security_group_db_id
 }
 
+# ================================================
+# S3から画像配信
+# cloudfrontから配信して高速化
+# ================================================
+
 module "s3" {
   source    = "./modules/s3"
   prefix    = local.prefix
 }
+
+# ================================================
+# ACMのドメイン検証はroute53にCNAMEレコードを作成
+# ================================================
 
 module "acm" {
   source    = "./modules/acm"
