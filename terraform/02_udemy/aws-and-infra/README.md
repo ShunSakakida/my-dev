@@ -27,4 +27,17 @@ http://mydev-webkida.com/wp-admin/setup-config.php
 ### サイト設定
 - admin
 
-## S3にファイル置くのはやらない
+## WPからS3参照はやらない
+
+## S3にファイルおいて、cloudfront（CDN）にキャッシュさせる
+
+### ACM発行
+ACM発行後、route53にCNAMEレコードを作成してDNS認証
+
+### CloudFrontの設定
+ディストリビューションを作成し、カスタムドメインを設定（ACMの証明書を指定）  
+カスタムドメイン：static.mydev-webkida.com
+ディストリビューションドメイン：d123456789.cloudfront.net
+
+### route53の設定
+static.mydev-webkida.com へのリクエストを cloudfrontのドメイン名にルーティング
