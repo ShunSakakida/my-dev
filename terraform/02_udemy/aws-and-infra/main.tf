@@ -50,5 +50,5 @@ module "cloudfront" {
   prefix    = local.prefix
   bucket_regional_domain_name = module.s3.bucket_regional_domain_name
   domain_name = local.domain_name
-  acm_certificate_arn = module.acm.certificate_arn
+  # acm_certificate_arn = module.acm.certificate_arn
 }
