@@ -13,7 +13,7 @@ variable "domain_name" {
   description = "domain name"
 }
 
-# variable "acm_certificate_arn" {
-#   type        = string
-#   description = "acm certificate arn"
-# }
+variable "acm_certificate_arn" {
+  type        = string
+  description = "acm certificate arn"
+}
