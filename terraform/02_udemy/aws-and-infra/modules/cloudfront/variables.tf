@@ -12,3 +12,8 @@ variable "domain_name" {
   type        = string
   description = "domain name"
 }
+
+# variable "acm_certificate_arn" {
+#   type        = string
+#   description = "acm certificate arn"
+# }
