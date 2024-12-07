@@ -15,3 +15,8 @@ output "private_subnet_id" {
 output "private_subnet_id2" {
   value = module.vpc.private_subnet_id2
 }
+
+output "bucket_regional_domain_name" {
+  description = "bucket regional domain name"
+  value       = module.s3.bucket_regional_domain_name
+}
