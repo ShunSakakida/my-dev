@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
-	"encoding/csv"
 	"log"
 	"mime/multipart"
 	"net/textproto"
@@ -12,8 +11,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/sesv2"
 	"github.com/aws/aws-sdk-go-v2/service/sesv2/types"
-	"golang.org/x/text/encoding/japanese"
-	"golang.org/x/text/transform"
+	"github.com/xuri/excelize/v2"
 )
 
 func main() {
@@ -30,33 +28,35 @@ func main() {
 	subject := "Test Email with Attachment" // メールの件名
 	bodyText := "This email contains a CSV file as an attachment."
 	bodyHTML := "<h1>This email contains a CSV file as an attachment.</h1>"
-
-	// CSVデータを作成
+	// CSVデータ
 	csvData := [][]string{
 		{"ID", "Name", "Age"},
 		{"1", "Tanaka", "30"},
 		{"2", "Suzuki", "25"},
 		{"3", "Yamada", "35"},
 	}
+	// CSVデータをExcel形式に変換
+	var excelBuffer bytes.Buffer
+	f := excelize.NewFile()
+	sheetName := "Sheet1"
+	f.SetSheetName("Sheet1", sheetName)
 
-	var csvBuffer bytes.Buffer
-	csvWriter := csv.NewWriter(&csvBuffer)
-	err = csvWriter.WriteAll(csvData)
-	if err != nil {
-		log.Fatalf("Failed to write CSV data: %v", err)
+	// データをExcelシートに書き込む
+	for i, row := range csvData {
+		for j, cell := range row {
+			cellName, _ := excelize.CoordinatesToCellName(j+1, i+1)
+			f.SetCellValue(sheetName, cellName, cell)
+		}
 	}
 
-	// Shift_JISにエンコード
-	var sjisBuffer bytes.Buffer
-	writer := transform.NewWriter(&sjisBuffer, japanese.ShiftJIS.NewEncoder())
-	_, err = writer.Write(csvBuffer.Bytes())
+	// バッファにExcelファイルを保存
+	err = f.Write(&excelBuffer)
 	if err != nil {
-		log.Fatalf("Failed to encode to Shift_JIS: %v", err)
+		log.Fatalf("Failed to write Excel file: %v", err)
 	}
-	writer.Close()
 
-	// Base64エンコード
-	encodedCSV := base64.StdEncoding.EncodeToString(sjisBuffer.Bytes())
+	// 添付ファイルをBase64エンコード
+	encodedExcel := base64.StdEncoding.EncodeToString(excelBuffer.Bytes())
 
 	// MIMEメッセージを構築
 	var buf bytes.Buffer
@@ -86,17 +86,17 @@ func main() {
 	})
 	htmlPart.Write([]byte(bodyHTML))
 
-	// 添付ファイル（CSV）
-	csvPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
-		"Content-Type":              {"text/csv; charset=shift_jis"},
-		"Content-Disposition":       {"attachment; filename=\"data.csv\""},
+	// 添付ファイル（XLSX）
+	excelPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
+		"Content-Type":              {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+		"Content-Disposition":       {"attachment; filename=\"data.xlsx\""},
 		"Content-Transfer-Encoding": {"base64"},
 	})
-	csvPart.Write([]byte(encodedCSV))
+	excelPart.Write([]byte(encodedExcel))
 
 	mimeWriter.Close()
 
-	// SES API呼び出し
+	// SESでメール送信
 	input := &sesv2.SendEmailInput{
 		Content: &types.EmailContent{
 			Raw: &types.RawMessage{
