@@ -23,11 +23,11 @@ func main() {
 
 	client := sesv2.NewFromConfig(cfg)
 
-	from := "shun.sakakida@kenedix-st.com"  // 送信元メールアドレス
-	to := "shun.sakakida@kenedix-st.com"    // 送信先メールアドレス
-	subject := "Test Email with Attachment" // メールの件名
-	bodyText := "This email contains a CSV file as an attachment."
-	bodyHTML := "<h1>This email contains a CSV file as an attachment.</h1>"
+	from := "shun.sakakida@kenedix-st.com" // 送信元メールアドレス
+	to := "shun.sakakida@kenedix-st.com"   // 送信先メールアドレス
+	subject := "Test Email with XLSX Attachment"
+	bodyText := "This email contains an XLSX file as an attachment."
+
 	// CSVデータ
 	csvData := [][]string{
 		{"ID", "Name", "Age"},
@@ -35,6 +35,7 @@ func main() {
 		{"2", "Suzuki", "25"},
 		{"3", "Yamada", "35"},
 	}
+
 	// CSVデータをExcel形式に変換
 	var excelBuffer bytes.Buffer
 	f := excelize.NewFile()
@@ -55,22 +56,14 @@ func main() {
 		log.Fatalf("Failed to write Excel file: %v", err)
 	}
 
-	// 添付ファイルをBase64エンコード
-	encodedExcel := base64.StdEncoding.EncodeToString(excelBuffer.Bytes())
-
 	// MIMEメッセージを構築
 	var buf bytes.Buffer
 	mimeWriter := multipart.NewWriter(&buf)
 
 	// MIMEヘッダー
-	headers := map[string]string{
-		"From":    from,
-		"To":      to,
-		"Subject": subject,
-	}
-	for k, v := range headers {
-		buf.WriteString(k + ": " + v + "\r\n")
-	}
+	buf.WriteString("From: " + from + "\r\n")
+	buf.WriteString("To: " + to + "\r\n")
+	buf.WriteString("Subject: " + subject + "\r\n")
 	buf.WriteString("MIME-Version: 1.0\r\n")
 	buf.WriteString("Content-Type: multipart/mixed; boundary=" + mimeWriter.Boundary() + "\r\n\r\n")
 
@@ -80,19 +73,13 @@ func main() {
 	})
 	textPart.Write([]byte(bodyText))
 
-	// HTMLパート
-	htmlPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
-		"Content-Type": {"text/html; charset=utf-8"},
-	})
-	htmlPart.Write([]byte(bodyHTML))
-
 	// 添付ファイル（XLSX）
-	excelPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
+	attachmentPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
 		"Content-Type":              {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
 		"Content-Disposition":       {"attachment; filename=\"data.xlsx\""},
 		"Content-Transfer-Encoding": {"base64"},
 	})
-	excelPart.Write([]byte(encodedExcel))
+	attachmentPart.Write([]byte(base64.StdEncoding.EncodeToString(excelBuffer.Bytes())))
 
 	mimeWriter.Close()
 
