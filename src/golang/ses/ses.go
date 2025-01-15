@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
-	"fmt"
+	"encoding/csv"
 	"log"
 	"mime/multipart"
 	"net/textproto"
@@ -12,6 +12,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/sesv2"
 	"github.com/aws/aws-sdk-go-v2/service/sesv2/types"
+	"golang.org/x/text/encoding/japanese"
+	"golang.org/x/text/transform"
 )
 
 func main() {
@@ -26,17 +28,39 @@ func main() {
 	from := "shun.sakakida@kenedix-st.com"  // 送信元メールアドレス
 	to := "shun.sakakida@kenedix-st.com"    // 送信先メールアドレス
 	subject := "Test Email with Attachment" // メールの件名
-	bodyText := "This is the text body of the email."
-	bodyHTML := "<h1>This is the HTML body of the email.</h1>"
+	bodyText := "This email contains a CSV file as an attachment."
+	bodyHTML := "<h1>This email contains a CSV file as an attachment.</h1>"
 
-	// 添付ファイル
-	fileName := "test.txt"
-	fileContent := "This is the content of the attachment file."
-	encodedFileContent := base64.StdEncoding.EncodeToString([]byte(fileContent))
+	// CSVデータを作成
+	csvData := [][]string{
+		{"ID", "Name", "Age"},
+		{"1", "Tanaka", "30"},
+		{"2", "Suzuki", "25"},
+		{"3", "Yamada", "35"},
+	}
+
+	var csvBuffer bytes.Buffer
+	csvWriter := csv.NewWriter(&csvBuffer)
+	err = csvWriter.WriteAll(csvData)
+	if err != nil {
+		log.Fatalf("Failed to write CSV data: %v", err)
+	}
+
+	// Shift_JISにエンコード
+	var sjisBuffer bytes.Buffer
+	writer := transform.NewWriter(&sjisBuffer, japanese.ShiftJIS.NewEncoder())
+	_, err = writer.Write(csvBuffer.Bytes())
+	if err != nil {
+		log.Fatalf("Failed to encode to Shift_JIS: %v", err)
+	}
+	writer.Close()
+
+	// Base64エンコード
+	encodedCSV := base64.StdEncoding.EncodeToString(sjisBuffer.Bytes())
 
 	// MIMEメッセージを構築
 	var buf bytes.Buffer
-	writer := multipart.NewWriter(&buf)
+	mimeWriter := multipart.NewWriter(&buf)
 
 	// MIMEヘッダー
 	headers := map[string]string{
@@ -45,32 +69,32 @@ func main() {
 		"Subject": subject,
 	}
 	for k, v := range headers {
-		fmt.Fprintf(&buf, "%s: %s\r\n", k, v)
+		buf.WriteString(k + ": " + v + "\r\n")
 	}
-
-	fmt.Fprintf(&buf, "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=%s\r\n\r\n", writer.Boundary())
+	buf.WriteString("MIME-Version: 1.0\r\n")
+	buf.WriteString("Content-Type: multipart/mixed; boundary=" + mimeWriter.Boundary() + "\r\n\r\n")
 
 	// テキストパート
-	textPart, _ := writer.CreatePart(textproto.MIMEHeader{
+	textPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
 		"Content-Type": {"text/plain; charset=utf-8"},
 	})
 	textPart.Write([]byte(bodyText))
 
 	// HTMLパート
-	htmlPart, _ := writer.CreatePart(textproto.MIMEHeader{
+	htmlPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
 		"Content-Type": {"text/html; charset=utf-8"},
 	})
 	htmlPart.Write([]byte(bodyHTML))
 
-	// 添付ファイルパート
-	attachmentPart, _ := writer.CreatePart(textproto.MIMEHeader{
-		"Content-Type":              {"application/octet-stream"},
-		"Content-Disposition":       {fmt.Sprintf("attachment; filename=\"%s\"", fileName)},
+	// 添付ファイル（CSV）
+	csvPart, _ := mimeWriter.CreatePart(textproto.MIMEHeader{
+		"Content-Type":              {"text/csv; charset=shift_jis"},
+		"Content-Disposition":       {"attachment; filename=\"data.csv\""},
 		"Content-Transfer-Encoding": {"base64"},
 	})
-	attachmentPart.Write([]byte(encodedFileContent))
+	csvPart.Write([]byte(encodedCSV))
 
-	writer.Close()
+	mimeWriter.Close()
 
 	// SES API呼び出し
 	input := &sesv2.SendEmailInput{
