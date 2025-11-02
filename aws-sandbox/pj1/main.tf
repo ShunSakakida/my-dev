@@ -8,7 +8,7 @@ module "enrich_lambda" {
     function_name = "${local.project_name}-enrichLambda"
     handler       = "index.lambda_handler"
     runtime       = "python3.11"
-    filename      = "lambda-functions/enrich-lambda.zip"
+    filename      = "lambda_functions/enrich-lambda.zip"
   
     tags = {
         Project = local.project_name
