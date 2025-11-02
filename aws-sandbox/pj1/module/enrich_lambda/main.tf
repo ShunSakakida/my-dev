@@ -32,3 +32,22 @@ resource "aws_iam_role_policy_attachment" "lambda_basic" {
   # Attach the AWS managed policy that gives Lambda basic execution permissions (logs, etc.)
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
+
+
+# ---------------------------------------------------------------------------
+# Create Lambda
+# ---------------------------------------------------------------------------
+resource "aws_lambda_function" "enrich_lambda" {
+  function_name = local.function_name
+  role          = aws_iam_role.lambda_execution_role.arn
+  handler       = var.handler
+  runtime       = var.runtime
+
+  filename         = "${path.module}/${var.filename}"
+  source_code_hash = filebase64sha256("${path.module}/${var.filename}")
+
+  timeout     = var.timeout
+  memory_size = var.memory_size
+
+  tags = local.common_tags
+}

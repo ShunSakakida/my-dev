@@ -3,34 +3,34 @@ variable "function_name" {
     type = string
 }
 
-# variable "handler" {
-#   description = "Lambda function handler"
-#   type        = string
-#   default     = "index.handler"
-# }
+variable "handler" {
+  description = "Lambda function handler"
+  type        = string
+  default     = "index.handler"
+}
 
-# variable "runtime" {
-#   description = "Lambda runtime"
-#   type        = string
-#   default     = "python3.11"
-# }
+variable "runtime" {
+  description = "Lambda runtime"
+  type        = string
+  default     = "python3.11"
+}
 
-# variable "filename" {
-#   description = "Path to the Lambda function ZIP file"
-#   type        = string
-# }
+variable "filename" {
+  description = "Path to the Lambda function ZIP file"
+  type        = string
+}
 
-# variable "timeout" {
-#   description = "Lambda function timeout in seconds"
-#   type        = number
-#   default     = 30
-# }
+variable "timeout" {
+  description = "Lambda function timeout in seconds"
+  type        = number
+  default     = 30
+}
 
-# variable "memory_size" {
-#   description = "Lambda function memory size in MB"
-#   type        = number
-#   default     = 128
-# }
+variable "memory_size" {
+  description = "Lambda function memory size in MB"
+  type        = number
+  default     = 128
+}
 
 variable "tags" {
   description = "Tags to apply to resources"
