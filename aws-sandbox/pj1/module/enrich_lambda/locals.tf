@@ -1,5 +1,5 @@
 locals {
-    function_name = var.function_name
+  function_name = var.function_name
 
   common_tags = merge(
     {
