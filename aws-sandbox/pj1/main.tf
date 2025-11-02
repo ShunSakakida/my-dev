@@ -3,15 +3,29 @@ locals {
 }
 
 module "enrich_lambda" {
-    source = "./module/enrich_lambda"
+  source = "./module/lambda"
 
-    function_name = "${local.project_name}-enrichLambda"
-    handler       = "index.lambda_handler"
-    runtime       = "python3.11"
-    filename      = "lambda_functions/enrich-lambda.zip"
-  
-    tags = {
-        Project = local.project_name
-        Type    = "enrich"
-    }
+  function_name = "${local.project_name}-enrichLambda"
+  handler       = "index.lambda_handler"
+  runtime       = "python3.11"
+  filename      = "module/enrich_functions/enrich-lambda.zip"
+
+  tags = {
+    Project = local.project_name
+    Type    = "enrich"
+  }
+}
+
+module "target_lambda" {
+  source = "./module/lambda"
+
+  function_name = "${local.project_name}-targetLambda"
+  handler       = "index.lambda_handler"
+  runtime       = "python3.11"
+  filename      = "module/target_lambda/target-lambda.zip"
+
+  tags = {
+    Project = local.project_name
+    Type    = "target"
+  }
 }

@@ -37,14 +37,14 @@ resource "aws_iam_role_policy_attachment" "lambda_basic" {
 # ---------------------------------------------------------------------------
 # Create Lambda
 # ---------------------------------------------------------------------------
-resource "aws_lambda_function" "enrich_lambda" {
+resource "aws_lambda_function" "lambda" {
   function_name = local.function_name
   role          = aws_iam_role.lambda_execution_role.arn
   handler       = var.handler
   runtime       = var.runtime
 
-  filename         = "${path.module}/${var.filename}"
-  source_code_hash = filebase64sha256("${path.module}/${var.filename}")
+  filename         = "${path.root}/${var.filename}"
+  source_code_hash = filebase64sha256("${path.root}/${var.filename}")
 
   timeout     = var.timeout
   memory_size = var.memory_size
