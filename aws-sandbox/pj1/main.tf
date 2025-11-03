@@ -29,3 +29,16 @@ module "target_lambda" {
     Type    = "target"
   }
 }
+
+module "dynamodb_table" {
+  source = "./module/dynamodb"
+
+  table_name = "${local.project_name}-table"
+
+  billing_mode = "PAY_PER_REQUEST"
+
+  tags = {
+    Project = local.project_name
+    Type    = "dynamodb"
+  }
+}
