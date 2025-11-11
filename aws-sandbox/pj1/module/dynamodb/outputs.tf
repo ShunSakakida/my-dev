@@ -13,3 +13,8 @@ output "table_id" {
   value       = aws_dynamodb_table.dynamodb_table.id
 }
 
+output "stream_arn" {
+  description = "ARN of the DynamoDB stream"
+  value       = aws_dynamodb_table.dynamodb_table.stream_arn
+}
+

@@ -23,5 +23,9 @@ resource "aws_dynamodb_table" "dynamodb_table" {
     type = "S"
   }
 
+  # Enable DynamoDB Stream
+  stream_enabled   = true
+  stream_view_type = "NEW_AND_OLD_IMAGES"
+
   tags = local.common_tags
 }

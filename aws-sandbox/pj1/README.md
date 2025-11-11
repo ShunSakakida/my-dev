@@ -1,6 +1,8 @@
 # AWS Sandbox Project 1
 
-Terraform project for AWS sandbox experimentation.
+This is a sample pipe that use EventBridge.  
+Detect changes in DynamoDB with EventBridge and forward them to Lambda.
+
 
 ## Setup
 
